@@ -1,0 +1,2 @@
+currency=PLN
+vat=8

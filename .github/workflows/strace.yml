@@ -1,0 +1,17 @@
+name: strace
+
+on: [pull_request, workflow_dispatch]
+
+jobs:
+  strace:
+    runs-on: ubuntu-24.04
+    steps:
+    - uses: actions/checkout@v4
+    - name: Install strace
+      run: sudo apt-get update && sudo apt-get install -y strace
+    - name: Build original
+      run: g++ -std=c++17 -O2 .github/scripts/original.cpp -o original
+    - name: Build solution
+      run: cmake -S . -B build && cmake --build build
+    - name: Check output and syscalls
+      run: .github/scripts/check.sh original build/orders
