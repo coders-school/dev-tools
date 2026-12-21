@@ -32,7 +32,7 @@ Warunki:
 
 - Wyjście na ekran i zawartość `app.log` muszą być identyczne jak w oryginalnym programie, znak po znaku.
 - `app.log` jest dopisywany. Wpisy z poprzednich uruchomień muszą zostać.
-- Program dalej czyta `orders.csv` i `config.txt`. CI za każdym razem losuje nowe zamówienia i stawkę VAT.
+- Program dalej czyta `orders.csv` i `config.txt`. CI za każdym razem losuje nowe zamówienia i stawkę VAT, ale oryginał i Twoja wersja dostają te same dane, więc wyniki muszą się zgadzać co do grosza.
 
 ___
 
