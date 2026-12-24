@@ -4,8 +4,7 @@
 #include <sstream>
 #include <string>
 
-int readSetting(const std::string& key) {
-    std::ifstream config("config.txt");
+int readSetting(std::ifstream& config, const std::string& key) {
     std::string line;
     while (std::getline(config, line)) {
         const auto separator = line.find('=');
@@ -16,9 +15,8 @@ int readSetting(const std::string& key) {
     return 0;
 }
 
-void log(const std::string& message) {
-    std::ofstream file("app.log", std::ios::app);
-    file << message << std::endl;
+void log(std::ofstream& file, const std::string& message) {
+    file << message << '\n';
 }
 
 std::string formatMoney(long long grosze) {
@@ -29,9 +27,12 @@ std::string formatMoney(long long grosze) {
 
 int main() {
     std::ifstream orders("orders.csv");
+    std::ifstream config("config.txt");
+    std::ofstream file("app.log", std::ios::app);
     std::string line;
     long long total = 0;
     int count = 0;
+    int vat = readSetting(config, "vat");
 
     while (std::getline(orders, line)) {
         std::istringstream fields(line);
@@ -42,16 +43,16 @@ int main() {
         std::getline(fields, price, ',');
 
         const long long net = std::stoll(quantity) * std::stoll(price);
-        const long long gross = net * (100 + readSetting("vat")) / 100;
+        const long long gross = net * (100 + vat) / 100;
 
         std::cout << "Zamówienie " << id << ": " << product << " x" << quantity
-                  << " = " << formatMoney(gross) << std::endl;
-        log("order " + id + " ok");
+                  << " = " << formatMoney(gross) << '\n';
+        log(file, "order " + id + " ok");
 
         total += gross;
         ++count;
     }
 
-    std::cout << "Zamówień: " << count << ", razem: " << formatMoney(total) << std::endl;
-    log("done");
+    std::cout << "Zamówień: " << count << ", razem: " << formatMoney(total) << '\n';
+    log(file, "done");
 }
